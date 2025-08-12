@@ -1,0 +1,28 @@
+<div class="container mt-3">
+  <div class="d-flex justify-content-between align-items-center">
+    <h1>Tasks</h1>
+    <%= link_to "New Task", new_task_path, class: "btn btn-primary" %>
+  </div>
+</div>
+
+<div class="container mt-3">
+  <% @tasks.each do |task| %>
+    <div class="d-flex align-items-center mb-3">
+      <%= check_box_tag "task_#{task.id}",
+                        task.id,
+                        task.completed,
+                        id: "task_#{task.id}",
+                        disabled: true,
+                        class: "form-check-input me-3" %>
+
+      <%= label_tag "task_#{task.id}",
+                    link_to(task.title, task_path(task)),
+                    class: "form-check-label me-auto text-decoration-none " %>
+
+      <%= link_to "Delete",
+                  task_path(task),
+                  data: { turbo_method: :delete, turbo_confirm: "Delete?" },
+                  class: "btn btn-sm btn-danger ms-3" %>
+    </div>
+  <% end %>
+</div>

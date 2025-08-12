@@ -1,0 +1,22 @@
+<!-- app/views/tasks/show.html.erb -->
+<div class="container mt-3">
+  <h1><%= @task.title %></h1>
+
+  <p>
+    <strong>Details:</strong><br>
+    <%= @task.details.presence || "No details provided." %>
+  </p>
+
+  <p>
+    <strong>Completed:</strong>
+    <% if @task.completed %>
+      This task is completed
+    <% else %>
+      This task is not completed yet
+    <% end %>
+  </p>
+
+  <%= link_to "Back to list", tasks_path, class: 'btn btn-secondary'  %>
+  <%= link_to "Edit this task", edit_task_path, class: 'btn btn-secondary'  %>
+
+</div>
